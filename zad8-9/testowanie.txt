@@ -1,0 +1,100 @@
+docker compose up -d
+docker compose ps
+
+Test 1. Fileserver – blokada powłoki SSH
+ssh -p 12345 -i keys/student1 student1@localhost
+
+
+PTY allocation request failed on channel 0
+This service allows sftp connections only.
+Connection to localhost closed.
+
+
+Test 2. Backup – blokada powłoki SSH
+ssh -p 12346 -i keys/student1 student2@localhost
+
+
+PTY allocation request failed on channel 0
+/usr/bin/rrsync error: Not invoked via sshd
+Connection to localhost closed.
+
+Test 3. SFTP – przesyłanie plików i trwałość danych
+Utwórz plik:
+echo "Test SFTP" > test_sftp.txt
+
+Połącz się z serwerem:
+sftp -P 12345 -i keys/student1 student1@localhost
+
+cd /upload
+put test_sftp.txt
+ls
+get test_sftp.txt pobrany_sftp.txt
+mkdir testowy
+rmdir testowy
+bye
+
+sudo ls -l data/upload
+
+
+docker compose down
+docker compose up -d
+
+sudo cat data/upload/test_sftp.txt
+
+Test SFTP
+
+
+
+Test 4. RSYNC – archiwizacja plików i trwałość danych
+mkdir -p backup_me
+echo "Test RSYNC" > backup_me/test_rsync.txt
+
+Wykonaj synchronizację:
+rsync -av --no-perms -e "ssh -p 12346 -i keys/student1 -o IdentitiesOnly=yes" ./backup_me/ student2@localhost:./
+
+sudo ls -l data/backup
+
+docker compose down
+docker compose up -d
+
+sudo cat data/backup/test_rsync.txt
+
+Test RSYNC
+
+Test 5. Trwałość fingerprintów
+docker compose exec fileserver ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+
+docker compose exec backup ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+
+
+docker compose down
+docker compose up -d
+
+docker compose exec fileserver ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+
+docker compose exec backup ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+
+
+Test 6. Blokada logowania root
+ssh -p 12345 -i keys/student1 root@localhost
+
+ssh -p 12346 -i keys/student1 root@localhost
+
+
+Test 7. Blokada port forwarding (ssh -N -L)
+
+Terminal 1 – w katalogu projektu:
+ssh -N -L 127.0.0.1:8080:localhost:80 -p 12345 -i keys/student1 student1@localhost
+
+Terminal 2:
+curl --max-time 5 http://127.0.0.1:8080
+
+
+
+Zakończ połączenie przez Ctrl+C.
+Backup
+Terminal 1:
+ssh -N -L 127.0.0.1:8081:localhost:80 -p 12346 -i keys/student1 student2@localhost
+
+Terminal 2:
+curl --max-time 5 http://127.0.0.1:8081
