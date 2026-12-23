@@ -1,0 +1,186 @@
+u335776@user-Precision-3460:~$ gpg --full-generate-key
+gpg (GnuPG) 2.4.4; Copyright (C) 2024 g10 Code GmbH
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Proszę wybrać rodzaj klucza:
+   (1) RSA i RSA
+   (2) DSA i Elgamala
+   (3) DSA (tylko do podpisywania)
+   (4) RSA (tylko do podpisywania)
+   (9) ECC (podpisywanie i szyfrowanie) *domyślne*
+  (10) ECC (tylko do podpisywania)
+  (14) Istniejący klucz z karty
+Twój wybór? 1
+Klucze RSA będą miały od 1024 do 4096 bitów długości.
+Jakiej długości klucz wygenerować? (3072) 
+Żądana długość klucza to 3072 bitów.
+Okres ważności klucza.
+         0 = klucz nie ma określonego terminu ważności
+      <n>  = termin ważności klucza upływa za n dni
+      <n>w = termin ważności klucza upływa za n tygodni
+      <n>m = termin ważności klucza upływa za n miesięcy
+      <n>y = termin ważności klucza upływa za n lat
+Okres ważności klucza? (0) 
+Klucz nie wygaśnie w ogóle
+Czy wszystko się zgadza (t/N)? t
+
+GnuPG musi utworzyć identyfikator użytkownika do identyfikacji klucza.
+
+Imię i nazwisko: Student Jeden
+Adres poczty elektronicznej: student1@test.local
+Komentarz: test123
+Twój identyfikator użytkownika będzie wyglądał tak:
+    "Student Jeden (test123) <student1@test.local>"
+
+Zmienić (I)mię/nazwisko, (K)omentarz, adres (E)mail, przejść (D)alej,
+czy (W)yjść z programu? 
+Zmienić (I)mię/nazwisko, (K)omentarz, adres (E)mail, przejść (D)alej,
+czy (W)yjść z programu? w
+gpg: Procedura generowania klucza została anulowana.
+ 2 u335776@user-Precision-3460:~$ gpg --gen-key
+gpg (GnuPG) 2.4.4; Copyright (C) 2024 g10 Code GmbH
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Uwaga: pełną funkcjonalność generowania klucza można uzyskać przez „gpg --full-generate-key”.
+
+GnuPG musi utworzyć identyfikator użytkownika do identyfikacji klucza.
+
+Imię i nazwisko: Student jeden
+Adres poczty elektronicznej: studentjeden@example.com 
+Twój identyfikator użytkownika będzie wyglądał tak:
+    "Student jeden <studentjeden@example.com>"
+
+Zmienić (I)mię/nazwisko, adres (E)mail, przejść (D)alej,
+czy (W)yjść z programu? d
+Musimy wygenerować dużo losowych bajtów. Dobrym pomysłem aby pomóc komputerowi
+podczas generowania liczb pierwszych jest wykonywanie w tym czasie innych
+działań (pisanie na klawiaturze, poruszanie myszką, odwołanie się do dysków);
+dzięki temu generator liczb losowych ma możliwość zebrania odpowiedniej ilości
+entropii.
+Musimy wygenerować dużo losowych bajtów. Dobrym pomysłem aby pomóc komputerowi
+podczas generowania liczb pierwszych jest wykonywanie w tym czasie innych
+działań (pisanie na klawiaturze, poruszanie myszką, odwołanie się do dysków);
+dzięki temu generator liczb losowych ma możliwość zebrania odpowiedniej ilości
+entropii.
+gpg: katalog „/home/u335776/.gnupg/openpgp-revocs.d” utworzony
+gpg: certyfikat unieważnienia został zapisany jako „/home/u335776/.gnupg/openpgp-revocs.d/9C3C0B53423B359FC2279329F518ACE8A8740C73.rev”
+klucz publiczny i prywatny (tajny) zostały utworzone i podpisane.
+
+pub   ed25519 2026-12-23 [SC] [wygasa: 2029-12-22]
+      9C3C0B53423B359FC2279329F518ACE8A8740C73
+uid                      Student jeden <studentjeden@example.com>
+sub   cv25519 2026-12-23 [E] [wygasa: 2029-12-22]
+
+u335776@user-Precision-3460:~$ gpg --armor --export studentjeden@example.com > student1.asc
+u335776@user-Precision-3460:~$ cat student1.asc
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEaywKGBYJKwYBBAHaRw8BAQdACJkUtATuym7WAyyNwqjL5yJ1ihspLCaPjnHn
+m8gWiZC0KFN0dWRlbnQgamVkZW4gPHN0dWRlbnRqZWRlbkBleGFtcGxlLmNvbT6I
+mQQTFgoAQRYhBJw8C1NCOzWfwieTKfUYrOiodAxzBQJrLAoYAhsDBQkFo5qABQsJ
+CAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJEPUYrOiodAxzA+sA/A6G9TvWFTd3
+cDCLMOGRP1p/4tqaJFlAs9mgI3VxMOKUAQCYC2fzq7ryotvplFH187DCoD8zgJdy
+yWy21iotJchWAbg4BGssChgSCisGAQQBl1UBBQEBB0CaHbkG08EzrwGfeMbny4Cj
+q7gIrWpm+uwlcMY2RiNqPQMBCAeIfgQYFgoAJhYhBJw8C1NCOzWfwieTKfUYrOio
+dAxzBQJrLAoYAhsMBQkFo5qAAAoJEPUYrOiodAxzO9EA/iDEtDhIiN+pwlWF5P5C
+CPBwnwoTpgJh23yN1VHH2hmtAQDlRwMMrQnI1Die45vxu6lA99/uZKNrd2q4K5Hj
+FpL3Aw==
+=D6Sh
+-----END PGP PUBLIC KEY BLOCK-----
+u335776@user-Precision-3460:~$ gpg --import klucz2.txt
+gpg: nie można otworzyć „klucz2.txt”: Nie ma takiego pliku ani katalogu
+gpg: Ogółem przetworzonych kluczy: 0
+ 2 u335776@user-Precision-3460:~$ gpg --import klucz2.txt
+gpg: nie można otworzyć „klucz2.txt”: Nie ma takiego pliku ani katalogu
+gpg: Ogółem przetworzonych kluczy: 0
+ 2 u335776@user-Precision-3460:~$ cd ..
+u335776@user-Precision-3460:/home$ gpg --import klucz2.txt
+gpg: nie można otworzyć „klucz2.txt”: Nie ma takiego pliku ani katalogu
+gpg: Ogółem przetworzonych kluczy: 0
+ 2 u335776@user-Precision-3460:/home$ gpg --import /media/u335776/USB/klucz2.txt
+gpg: nie można otworzyć „/media/u335776/USB/klucz2.txt”: Nie ma takiego pliku ani katalogu
+gpg: Ogółem przetworzonych kluczy: 0
+ 2 u335776@user-Precision-3460:/home$ gpg --import '/media/u335776/KINGSTON/klucz2.txt' 
+gpg: nie odnaleziono poprawnych danych w formacie OpenPGP.
+gpg: Ogółem przetworzonych kluczy: 0
+ 2 u335776@user-Precision-3460:/home$ ^C
+ 130 u335776@user-Precision-3460:/home$ gpg --import '/media/u335776/KINGSTON/klucz2.txt' 
+gpg: nie odnaleziono poprawnych danych w formacie OpenPGP.
+gpg: Ogółem przetworzonych kluczy: 0
+ 2 u335776@user-Precision-3460:/home$ gpg --import '/media/u335776/KINGSTON/klucz2.txt'
+gpg: klucz F02A392B64457CA0: klucz publiczny „Student2 <studentdwa@example.com>” wczytano do zbioru
+gpg: Ogółem przetworzonych kluczy: 1
+gpg:               dołączono do zbioru: 1
+u335776@user-Precision-3460:/home$ cd ~
+u335776@user-Precision-3460:~$ gpg --fingerprint
+gpg: sprawdzanie bazy zaufania
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: poziom: 0 poprawnych:   1 podpisanych:   0 zaufanie: 0-,0q,0n,0m,0f,1u
+gpg: następne sprawdzanie bazy odbędzie się 2029-12-22
+/home/u335776/.gnupg/pubring.kbx
+--------------------------------
+pub   ed25519 2026-12-23 [SC] [wygasa: 2029-12-22]
+      9C3C 0B53 423B 359F C227  9329 F518 ACE8 A874 0C73
+uid    [   absolutne   ] Student jeden <studentjeden@example.com>
+sub   cv25519 2026-12-23 [E] [wygasa: 2029-12-22]
+
+pub   ed25519 2026-12-23 [SC] [wygasa: 2029-12-22]
+      E860 C88E F5B2 FBE4 41AF  8A38 F02A 392B 6445 7CA0
+uid    [    nieznane   ] Student2 <studentdwa@example.com>
+sub   cv25519 2026-12-23 [E] [wygasa: 2029-12-22]
+
+u335776@user-Precision-3460:~$ echo "Tajna wiadomosc od studenta 1" > wiadomosc.txt
+u335776@user-Precision-3460:~$ gpg --armor --sign --encrypt -r studentdwa@example.com wiadomosc.txt
+gpg: 014DE26608B369B4: Nie ma żadnej pewności, czy ten klucz należy do tej osoby
+
+sub  cv25519/014DE26608B369B4 2026-12-23 Student2 <studentdwa@example.com>
+ Odcisk klucza głównego: E860 C88E F5B2 FBE4 41AF  8A38 F02A 392B 6445 7CA0
+      Odcisk podklucza: 449C BA5B 4A92 B8C3 99F5  4491 014D E266 08B3 69B4
+
+NIE MA pewności, czy klucz należy do osoby wymienionej w identyfikatorze.
+Jeśli nie masz co do tego żadnych wątpliwości i *naprawdę* wiesz co robisz,
+możesz odpowiedzieć „tak” na następne pytanie.
+
+Użyć tego klucza pomimo to? (t/N) y
+gpg: złożenie podpisu nie powiodło się: Operacja anulowana
+gpg: wiadomosc.txt: sign+encrypt failed: Operacja anulowana
+ 2 u335776@user-Precision-3460:~$ gpg --armor --sign --encrypt -r studentdwa@example.com wiadomosc.txt
+gpg: 014DE26608B369B4: Nie ma żadnej pewności, czy ten klucz należy do tej osoby
+
+sub  cv25519/014DE26608B369B4 2026-12-23 Student2 <studentdwa@example.com>
+ Odcisk klucza głównego: E860 C88E F5B2 FBE4 41AF  8A38 F02A 392B 6445 7CA0
+      Odcisk podklucza: 449C BA5B 4A92 B8C3 99F5  4491 014D E266 08B3 69B4
+
+NIE MA pewności, czy klucz należy do osoby wymienionej w identyfikatorze.
+Jeśli nie masz co do tego żadnych wątpliwości i *naprawdę* wiesz co robisz,
+możesz odpowiedzieć „tak” na następne pytanie.
+
+Użyć tego klucza pomimo to? (t/N) t
+u335776@user-Precision-3460:~$ cat wiadomosc.txt.asc
+-----BEGIN PGP MESSAGE-----
+
+hF4DAU3iZgizabQSAQdAkQQiuJeL1yOo0QKbqhcH0+61lviiROZfiakT4tGuTT0w
+p6pQj5ZPWDFYmWcV49q2geGph6d4uRHayeVZVGz0xeNXnhv0ORQFmjRTC6Nh1FZ6
+1MAlAQkCEJKZAP57AVmKyKlzAecQdO6BZwm4DoeVyOPlOwRC72u1IFkEOY/n5+zn
+C3p38ZoDbYVRSHytRq4tyGt8GPoVVs0CS6Cmoi9X/jbVWDgZqmEytLwpM66a3A+3
+3MsYkEX+6hF+l6VTdvYCS6+ooXvIwsO51jP6Q3d1a6sIId6cdCZY/0kijs97yLyY
+Je3242CB2OWpNhobfyky823EIC0s0QFLm/80RB5pJFp7GI4/b3mOjGs5YPjy3ugM
+O+s/JQO0R7M/eYOqQM82HXOEUzQtR9w7a54Joh8RYcLy2q4bz5hjlQ==
+=0vhj
+-----END PGP MESSAGE-----
+
+
+
+
+u335778@user-Precision-3460:~$ gpg --decrypt ~/Pulpit/wiadomosc.txt.asc
+gpg: zaszyfrowano kluczem cv25519 o identyfikatorze 014DE26608B369B4, stworzonym 2026-12-23
+      „Student2 <studentdwa@example.com>”
+Tajna wiadomosc od studenta 1
+gpg: Podpisano w śro, 23 gru 2026, 19:02:47 CET
+gpg:                przy użyciu klucza EDDSA 9C3C0B53423B359FC2279329F518ACE8A8740C73
+gpg: Poprawny podpis złożony przez „Student jeden <studentjeden@example.com>” [nieznany]
+gpg: OSTRZEŻENIE: Ten klucz nie jest poświadczony zaufanym podpisem!
+gpg:          Nie ma pewności co do tożsamości osoby która złożyła podpis.
+Odcisk klucza głównego: 9C3C 0B53 423B 359F C227  9329 F518 ACE8 A874 0C73
